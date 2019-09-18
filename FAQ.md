@@ -18,4 +18,4 @@ Though HDF5 was likely the best choice out of the existing data formats, there w
 
 4. Add the tag implementation to *asdf* or *astropy*. 
 
-**Note** Transform schemas are stored in *asdf-standard* but transform tags live in *astropy*. In order for the tests to pass, both the tag and the schema should be available. This is a chicken and egg problem. It's easiest to test this locally. Online, on Travis if all PRs are merged, the asdf tests with astropy-dev should be passing, while the tests with stable astropy will be failing.
+**Note** *Transform* schemas are stored in *asdf-standard* but *transform* tags live in *astropy*. In order for the tests to pass, both the tag and the schema should be available. This is a chicken and egg problem. It's easiest to test this locally. Online, on Travis if all PRs are merged, the *asdf* tests with *astropy-dev* should be passing, while the tests with stable astropy will be failing.
