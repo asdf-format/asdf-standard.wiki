@@ -18,6 +18,7 @@ following test suites with the modified asdf library installed:
 - [jwst](https://github.com/spacetelescope/jwst) unit tests
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 - [specutils](https://github.com/astropy/specutils)
+- [gwcs](https://github.com/spacetelescope/gwcs)
 
 # Create the release tag
 
