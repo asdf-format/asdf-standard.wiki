@@ -69,3 +69,7 @@ The standard gives no indication that `null` values are disallowed in ASDF files
 ### Clarify requirements of tag URI format
 
 The YAML 1.1 spec [recommends](https://yaml.org/spec/1.1/current.html#global%20tag/) but does not require that the tag URI follow the `tag:` URI scheme.  The reference implementation, on the other hand, requires `tag:`.
+
+### Clarify mapping of tag URIs to schema URIs
+
+The standard is vague on how tag URIs should be mapped to schema URIs.  This information is captured in the `tag` property of the object's schema, but that property is actually a validation directive and using it as an annotation in this way has undesirable side effects (and isn't documented in the standard).
