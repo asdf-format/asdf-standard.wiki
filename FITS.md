@@ -1,1 +1,1 @@
-blah blah blah
+This is one format that will not be discussed at any length on this wiki. It has been discussed in detail in the original paper. See [ASDF: A new data format for astronomy](https://www.sciencedirect.com/science/article/pii/S2213133715000645)
