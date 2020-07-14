@@ -4,4 +4,4 @@ This wiki was created to dispel impressions that ASDF was a narrow format usable
 
 If we misrepresent the capabilities of formats we are comparing to, please let us know.
 
-FITS
+* [FITS](https://github.com/asdf-format/asdf-standard/wiki/FITS/_edit) (Flexible Image Transport System)
