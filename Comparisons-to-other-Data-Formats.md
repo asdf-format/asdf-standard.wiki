@@ -7,5 +7,5 @@ If we misrepresent the capabilities of formats we are comparing to, please let u
 * [FITS](https://github.com/asdf-format/asdf-standard/wiki/FITS/_edit) (Flexible Image Transport System)
 * [HDF5](https://github.com/asdf-format/asdf-standard/wiki/HDF5)
 * NETCDF (TBD)
-* zarr (TBD)
-* GeoTIFF (TBD)
+* [zarr](https://github.com/asdf-format/asdf-standard/wiki/zarr) (In progress)
+* GeoTIFF/TIFF (TBD)
