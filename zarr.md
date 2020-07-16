@@ -1,4 +1,4 @@
-#zarr considered as a data format
+# zarr considered as a data format
 
 Some projects are using zarr storage as a data format since it explicitly is centered around chunking support (though I have not found any specific ones on searching!?)
 
