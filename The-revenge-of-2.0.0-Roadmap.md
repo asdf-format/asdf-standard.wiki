@@ -63,6 +63,15 @@ INDEX
 The current absolute offset index would contain `[1001, 1101, 1201]`. Using relative offsets we'd have `[0, 100, 200]`.
 ...
 
+TODO mention %INDEX
+
 
 # Multiple documents per file
+
+asdf_library
+history
+
+large trees
+
+# YAML 1.2
 
