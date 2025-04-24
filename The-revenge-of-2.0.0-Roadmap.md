@@ -73,14 +73,37 @@ I am unsure what use case this is attempting to address. If a file is modified i
 
 # Multiple documents per file
 
+## Forest for the trees
+
 YAML parsing is expensive. ASDF file currently store all the following in a single yaml document:
 - user metadata
 - library metadata
 - file history
 
+Let's say a user has 1000 arrays they want to save in a file each with additional metadata and some "top-level" metadata that applies to the collection of arrays. As every ASDF document currently has 1 tree they could use a "meta" key for the top-level meta and "arrays" key with a list of arrays for the 1000 arrays. However let's say the user opens this file and wants to access only a single array. The ASDF implementation would need to parse the YAML for all 1000 arrays and associated metadata to access that one array.
 
-large trees
+An alternative structure would be to allow ASDF files to have multiple YAML documents. The specification is [worded in a way](https://www.asdf-format.org/projects/asdf-standard/en/1.1.1/file_layout.html#tree) that makes me think this is not supported:
+> The tree must contain exactly one YAML document, starting with --- (YAML document start marker) and ending with ... (YAML document end marker), each on their own line. Between these two markers is the YAML content.
 
+For the above example the user could chose to have:
+- document 1: top-level metadata and information about the number of additional documents
+- document 2: first array and metadata
+- document ...
+
+Reading 1 array would involve:
+- (optionally) parsing document 1 to get the top level metadata
+- parsing the document corresponding to the array
+
+I mention the optional parsing of document 1 because that could contain references (using a new tag) to the other documents (although at a cost of additional parsing to read document 1).
+
+## Put library and history into a separate document
+
+Putting `asdf_library` and `history` in the same tree as the user data creates a few issues.
+
+- `history` and `asdf_library` are reserved keys that users have no control over
+- the top level mapping is tagged with `asdf-1.*` which has it's own schema that is not user controllable
+
+Putting this library added metadata in a separate document would fix both issues. To elaborate on the second point (the top-level schema), removing the need for the `asdf-1.*` tag would allow a user specified top level tag and allow the top level container to be an array instead of a mapping. The top level tag could aid in file identification (for example roman or other application-specific files could be identified by checking the tag prefix of the top level tag).
 
 # YAML 1.2
 
