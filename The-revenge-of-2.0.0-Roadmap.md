@@ -50,28 +50,38 @@ The end result of this change would be that files could contain for example ndar
 
 The block index is currently an optional YAML document that must contain an ascending list of ints (but has no schema to enforce this). Using YAML to store this is highly inefficient and an ASDF block would be more efficient. I can't think of any instance where having the index be human readable is helpful.
 
-## Store relative offsets in the index
+We could designate a block as an index by setting a [flag](https://www.asdf-format.org/projects/asdf-standard/en/1.1.1/file_layout.html#flags) although I think we should consider adding a few magic bytes to the end of the file. If we write out `%INDEX` after the ASDF block containing the index (the last block in the file) implementations could seek to the end of the file, read the last 6 bytes, and if this matches the INDEX_MAGIC continue to seek backwards until the last BLOCK_MAGIC is found then parse that block as an index. Handling of a missing block index is discussed below.
 
-I am of 2 minds on this one. The main issue is that most manual edits of the ASDF tree invalidates the block index (if a character is added to the tree all byte offsets in the block index will be off by 1). If we change the block index to use offsets relative to the first block we no longer have this issue. To work through an example let's say we have a file with 3 blocks:
-```
-TREE bytes 0 - 1000
-BLK0 bytes 1001 - 1100
-BLK1 bytes 1101 - 1200
-BLK2 bytes 1201 - 1300
-INDEX
-```
-The current absolute offset index would contain `[1001, 1101, 1201]`. Using relative offsets we'd have `[0, 100, 200]`.
-...
+## Treat offsets as relative on failure
 
-TODO mention %INDEX
+The current specification has [several recommendations] about handling the block index:
 
+> - Always ensure that the first offset entry matches the location of the first block in the file. This will catch the common use case where the YAML tree was edited by hand without updating the index. If they do not match, do not use the entire block index.
+> - Ensure that the last entry in the index refers to a block magic token, and that the end of the allocated space in the last block is immediately followed by the block index. If they do not match, do not use the entire block index.
+> - When using an offset in the block index, always ensure that the block magic token exists at that offset before reading data.
+
+Ignoring the entire block index when the first block offset is incorrect throws away useful information. For a file where the tree was modified (and changed size) all offsets in the index will be incorrect. However the relative offsets will be correct.
+
+I propose that we reword this to say something like:
+
+> As the ASDF tree is human-readable and human-editable. Edits to the ASDF tree that change it's size will cause the absolute byte offsets in the block index to be invalid. Implementations must handle this gracefully, providing access to the block data even if the index is invalid. It is recommended that implementations adopt the following process. The first time a block is requested from an ASDF file search the file for a block index. If no block index is found, search for the requested block by finding the first BLOCK_MAGIC in the file, reading the block header, then seeking ahead as needed to read the requested block. If a block index is found load it and seek to the absolute offset for the requested block. If BLOCK_MAGIC is not found at that offset search the file for the first BLOCK_MAGIC then regenerate the index assuming relative offsets between blocks as determined from the absolute index offset by the found position of the first BLOCK_MAGIC. Then seek to the newly generated offset and if BLOCK_MAGIC is still not found regenerate the block index as if none existed.
+
+The second recommendation currently listed in the specification:
+> - Ensure that the last entry in the index refers to a block magic token, and that the end of the allocated space in the last block is immediately followed by the block index. If they do not match, do not use the entire block index.
+
+I am unsure what use case this is attempting to address. If a file is modified in a way that the blocks don't match (let's say there is some bug that always writes out an invalid block index) it seems more efficient to only throw out the index if the second offset (assuming the above rewording) is also not found.
 
 # Multiple documents per file
 
-asdf_library
-history
+YAML parsing is expensive. ASDF file currently store all the following in a single yaml document:
+- user metadata
+- library metadata
+- file history
+
 
 large trees
 
+
 # YAML 1.2
 
+I think we should take this opportunity to update the YAML version to 1.2. As any implementation will need to continue to read old files (both ASDF and schema files) we'll need to support reading both 1.1 and 1.2.
