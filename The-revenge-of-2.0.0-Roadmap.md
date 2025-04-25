@@ -42,7 +42,7 @@ The python asdf library may not follow this (see https://github.com/asdf-format/
 
 The above text is an attempt at formalizing the way the current asdf library handles tags from different versions of a given extension. Perhaps asdf could warn on write if multiple versions are used but that could be left up to the implementation or defined in the specification if we want to be more prescriptive about warnings.
 
-The end result of this change would be that files could contain for example ndarray-1.0.0 and ndarray-1.1.0 (for whatever reason).
+The end result of this change would be that files could contain for example ndarray-1.0.0 and ndarray-1.1.0 (for whatever reason). This would also remove the need for the `ASDF_STANDARD` comment that is currently not described by the specification (see https://github.com/asdf-format/asdf-standard/issues/254).
 
 # Block index
 
@@ -108,3 +108,25 @@ Putting this library added metadata in a separate document would fix both issues
 # YAML 1.2
 
 I think we should take this opportunity to update the YAML version to 1.2. As any implementation will need to continue to read old files (both ASDF and schema files) we'll need to support reading both 1.1 and 1.2.
+
+See https://github.com/asdf-format/asdf-standard/issues/262
+
+# Add checksum to block header
+
+See https://github.com/asdf-format/asdf-standard/issues/460
+
+# Drop Integer
+
+See https://github.com/asdf-format/asdf-standard/issues/453
+
+# Drop JSON pointer
+
+See https://github.com/asdf-format/asdf-standard/issues/261 for some context. For within document references anchors and aliases can be used (and can be automatically resolved by YAML parsers). External references could be handled by an extension.
+
+# Drop ExternalArrayReference
+
+This could be implemented as an extension.
+
+# Change complex to be 2 numbers instead of a string
+
+See https://github.com/asdf-format/asdf-standard/issues/263
