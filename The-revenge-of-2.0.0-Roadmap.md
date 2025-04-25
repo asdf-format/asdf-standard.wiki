@@ -1,5 +1,3 @@
-I'd like to make a roadmap for ASDF 2.0. I started this page before discovering [2.0.0-roadmap](2.0.0-roadmap) and will combine these once I've read that page. I first want to transfer my largely personal notes to this page for feedback.
-
 I'm proposing that we make some changes to the file format to address a few issues that have been encountered over the past few years of ASDF use. Some of these changes are "breaking" and will require a major version bump.
 
 # Changes for both the current and later versions
@@ -130,3 +128,15 @@ This could be implemented as an extension.
 # Change complex to be 2 numbers instead of a string
 
 See https://github.com/asdf-format/asdf-standard/issues/263
+
+# Relationship with existing roadmap
+
+I started this page before discovering [2.0.0-roadmap](2.0.0-roadmap). That document contains some items that have already been addressed, some that overlap with what are discussed below and some that are not part of this roadmap. I updated the other document with comments about what was already addressed. The following items from that other roadmap are not included here:
+
+- Upgrade to JSON Schema draft-07: https://github.com/asdf-format/asdf-standard/issues/243
+- Replace "extensions" part of the metadata: https://github.com/asdf-format/asdf-standard/issues/247
+- Additional metadata about compression: https://github.com/asdf-format/asdf-standard/issues/248
+- Schema for a "number or quantity": https://github.com/asdf-format/asdf-standard/issues/255
+- Drop style-related items from metaschema: https://github.com/asdf-format/asdf-standard/issues/256
+
+These are all worth additional discussion.
