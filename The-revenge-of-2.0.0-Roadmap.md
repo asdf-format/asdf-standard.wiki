@@ -129,6 +129,10 @@ This could be implemented as an extension.
 
 See https://github.com/asdf-format/asdf-standard/issues/263
 
+# Merge structured array and table schemas
+
+Issue TBD
+
 # Relationship with existing roadmap
 
 I started this page before discovering [2.0.0-roadmap](2.0.0-roadmap). That document contains some items that have already been addressed, some that overlap with what are discussed below and some that are not part of this roadmap. I updated the other document with comments about what was already addressed. The following items from that other roadmap are not included here:
