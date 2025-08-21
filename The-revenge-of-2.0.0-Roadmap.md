@@ -10,6 +10,8 @@ The current standard contains the following [statement](https://www.asdf-format.
 
 I propose we remove this link between the file format version and schema versions from the **current standard**. I see no reason why a format 2.0 would require an update to every standard schema.
 
+Link between format and schemas removed in https://github.com/asdf-format/asdf-standard/pull/473
+
 ## Terminology
 
 The use of "standard" to refer to:
@@ -27,6 +29,8 @@ I propose that we rename:
 We can continue to use ASDF (all uppercase) when referring to the file format but when additional context is needed use "ASDF file format" instead of "ASDF standard".
 
 This document will use the above new terminology.
+
+New terminology introduced in https://github.com/asdf-format/asdf-standard/pull/473
 
 # Decouple schemas and format
 
